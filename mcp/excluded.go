@@ -14,4 +14,5 @@ package mcp
 var Excluded = map[string]string{
 	"Token":     "internal auth helper; surfacing the bearer token to an agent would leak credentials",
 	"RateLimit": "internal observability; surfaced via the host application's MCP middleware, not as a callable tool",
+	"GetMe":     "host liveness probe: an alias of GetViewer for the host's credential prober; agents call producthunt_get_viewer",
 }
