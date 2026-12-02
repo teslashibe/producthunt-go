@@ -130,8 +130,8 @@ func (c *Client) GetPostsByDate(ctx context.Context, date time.Time, opts ...Pos
 func (c *Client) GetTrendingPosts(ctx context.Context, opts ...PostListOption) (Page[Post], error) {
 	o := applyPostListOptions(opts)
 	vars := map[string]interface{}{
-		"first":   o.first,
-		"order":   "RANKING",
+		"first":    o.first,
+		"order":    "RANKING",
 		"featured": true,
 	}
 	if o.after != "" {
