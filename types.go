@@ -6,17 +6,17 @@ import "time"
 //
 // Three authentication modes are supported (in priority order):
 //
-// 1. Developer token (BYOK): Set DeveloperToken to a token from
-//    https://www.producthunt.com/v2/oauth/applications — never expires,
-//    full user context, no Cloudflare issues.
+//  1. Developer token (BYOK): Set DeveloperToken to a token from
+//     https://www.producthunt.com/v2/oauth/applications — never expires,
+//     full user context, no Cloudflare issues.
 //
-// 2. Client credentials: Set ClientID + ClientSecret from the same page.
-//    The client calls the OAuth token endpoint on construction to obtain
-//    an access token automatically. Public scope only (no user context).
+//  2. Client credentials: Set ClientID + ClientSecret from the same page.
+//     The client calls the OAuth token endpoint on construction to obtain
+//     an access token automatically. Public scope only (no user context).
 //
-// 3. Browser cookies: Set Session (and CSRFToken) from a browser export.
-//    Used for the frontend API (www.producthunt.com/frontend/graphql).
-//    Requires Cloudflare bypass (cf_clearance or TLS fingerprint spoofing).
+//  3. Browser cookies: Set Session (and CSRFToken) from a browser export.
+//     Used for the frontend API (www.producthunt.com/frontend/graphql).
+//     Requires Cloudflare bypass (cf_clearance or TLS fingerprint spoofing).
 //
 // If DeveloperToken is set it takes priority over ClientID/ClientSecret,
 // which in turn takes priority over browser cookies.
@@ -35,51 +35,51 @@ type Cookies = Credentials
 
 // Post is a product launched on Product Hunt.
 type Post struct {
-	ID            string    `json:"id"`
-	Slug          string    `json:"slug"`
-	Name          string    `json:"name"`
-	Tagline       string    `json:"tagline"`
-	Description   string    `json:"description,omitempty"`
-	URL           string    `json:"url"`
-	Website       string    `json:"website"`
-	VotesCount    int       `json:"votesCount"`
-	CommentsCount int       `json:"commentsCount"`
-	ReviewsCount  int       `json:"reviewsCount"`
-	ReviewsRating float64   `json:"reviewsRating"`
-	DailyRank     int       `json:"dailyRank,omitempty"`
-	WeeklyRank    int       `json:"weeklyRank,omitempty"`
-	MonthlyRank   int       `json:"monthlyRank,omitempty"`
-	YearlyRank    int       `json:"yearlyRank,omitempty"`
-	FeaturedAt    time.Time `json:"featuredAt,omitempty"`
-	CreatedAt     time.Time `json:"createdAt"`
-	ScheduledAt   time.Time `json:"scheduledAt,omitempty"`
-	Thumbnail     *Media    `json:"thumbnail,omitempty"`
-	Media         []Media   `json:"media,omitempty"`
+	ID            string        `json:"id"`
+	Slug          string        `json:"slug"`
+	Name          string        `json:"name"`
+	Tagline       string        `json:"tagline"`
+	Description   string        `json:"description,omitempty"`
+	URL           string        `json:"url"`
+	Website       string        `json:"website"`
+	VotesCount    int           `json:"votesCount"`
+	CommentsCount int           `json:"commentsCount"`
+	ReviewsCount  int           `json:"reviewsCount"`
+	ReviewsRating float64       `json:"reviewsRating"`
+	DailyRank     int           `json:"dailyRank,omitempty"`
+	WeeklyRank    int           `json:"weeklyRank,omitempty"`
+	MonthlyRank   int           `json:"monthlyRank,omitempty"`
+	YearlyRank    int           `json:"yearlyRank,omitempty"`
+	FeaturedAt    time.Time     `json:"featuredAt,omitempty"`
+	CreatedAt     time.Time     `json:"createdAt"`
+	ScheduledAt   time.Time     `json:"scheduledAt,omitempty"`
+	Thumbnail     *Media        `json:"thumbnail,omitempty"`
+	Media         []Media       `json:"media,omitempty"`
 	ProductLinks  []ProductLink `json:"productLinks,omitempty"`
-	Topics        []Topic   `json:"topics,omitempty"`
-	Makers        []User    `json:"makers,omitempty"`
-	User          User      `json:"user"`
-	IsVoted       bool      `json:"isVoted"`
-	IsCollected   bool      `json:"isCollected"`
+	Topics        []Topic       `json:"topics,omitempty"`
+	Makers        []User        `json:"makers,omitempty"`
+	User          User          `json:"user"`
+	IsVoted       bool          `json:"isVoted"`
+	IsCollected   bool          `json:"isCollected"`
 }
 
 // User is a Product Hunt user.
 type User struct {
-	ID             string    `json:"id"`
-	Username       string    `json:"username"`
-	Name           string    `json:"name"`
-	Headline       string    `json:"headline,omitempty"`
-	ProfileImage   string    `json:"profileImage,omitempty"`
-	CoverImage     string    `json:"coverImage,omitempty"`
-	TwitterUsername string   `json:"twitterUsername,omitempty"`
-	WebsiteURL     string    `json:"websiteUrl,omitempty"`
-	URL            string    `json:"url"`
-	FollowersCount int       `json:"followersCount"`
-	FollowingCount int       `json:"followingCount"`
-	IsMaker        bool      `json:"isMaker"`
-	IsFollowing    bool      `json:"isFollowing"`
-	IsViewer       bool      `json:"isViewer"`
-	CreatedAt      time.Time `json:"createdAt,omitempty"`
+	ID              string    `json:"id"`
+	Username        string    `json:"username"`
+	Name            string    `json:"name"`
+	Headline        string    `json:"headline,omitempty"`
+	ProfileImage    string    `json:"profileImage,omitempty"`
+	CoverImage      string    `json:"coverImage,omitempty"`
+	TwitterUsername string    `json:"twitterUsername,omitempty"`
+	WebsiteURL      string    `json:"websiteUrl,omitempty"`
+	URL             string    `json:"url"`
+	FollowersCount  int       `json:"followersCount"`
+	FollowingCount  int       `json:"followingCount"`
+	IsMaker         bool      `json:"isMaker"`
+	IsFollowing     bool      `json:"isFollowing"`
+	IsViewer        bool      `json:"isViewer"`
+	CreatedAt       time.Time `json:"createdAt,omitempty"`
 }
 
 // Comment is a comment on a post.

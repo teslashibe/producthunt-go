@@ -118,32 +118,32 @@ func (c *relayConnection[T]) toPage() Page[T] {
 // --- Internal GraphQL response shapes ---
 
 type gqlPost struct {
-	ID            string    `json:"id"`
-	Slug          string    `json:"slug"`
-	Name          string    `json:"name"`
-	Tagline       string    `json:"tagline"`
-	Description   string    `json:"description"`
-	URL           string    `json:"url"`
-	Website       string    `json:"website"`
-	VotesCount    int       `json:"votesCount"`
-	CommentsCount int       `json:"commentsCount"`
-	ReviewsCount  int       `json:"reviewsCount"`
-	ReviewsRating float64   `json:"reviewsRating"`
-	DailyRank     *int      `json:"dailyRank"`
-	WeeklyRank    *int      `json:"weeklyRank"`
-	MonthlyRank   *int      `json:"monthlyRank"`
-	YearlyRank    *int      `json:"yearlyRank"`
-	FeaturedAt    *string   `json:"featuredAt"`
-	CreatedAt     string    `json:"createdAt"`
-	ScheduledAt   *string   `json:"scheduledAt"`
-	IsVoted       bool      `json:"isVoted"`
-	IsCollected   bool      `json:"isCollected"`
-	Thumbnail     *gqlMedia `json:"thumbnail"`
-	Media         []gqlMedia      `json:"media"`
-	ProductLinks  []gqlProductLink `json:"productLinks"`
+	ID            string                     `json:"id"`
+	Slug          string                     `json:"slug"`
+	Name          string                     `json:"name"`
+	Tagline       string                     `json:"tagline"`
+	Description   string                     `json:"description"`
+	URL           string                     `json:"url"`
+	Website       string                     `json:"website"`
+	VotesCount    int                        `json:"votesCount"`
+	CommentsCount int                        `json:"commentsCount"`
+	ReviewsCount  int                        `json:"reviewsCount"`
+	ReviewsRating float64                    `json:"reviewsRating"`
+	DailyRank     *int                       `json:"dailyRank"`
+	WeeklyRank    *int                       `json:"weeklyRank"`
+	MonthlyRank   *int                       `json:"monthlyRank"`
+	YearlyRank    *int                       `json:"yearlyRank"`
+	FeaturedAt    *string                    `json:"featuredAt"`
+	CreatedAt     string                     `json:"createdAt"`
+	ScheduledAt   *string                    `json:"scheduledAt"`
+	IsVoted       bool                       `json:"isVoted"`
+	IsCollected   bool                       `json:"isCollected"`
+	Thumbnail     *gqlMedia                  `json:"thumbnail"`
+	Media         []gqlMedia                 `json:"media"`
+	ProductLinks  []gqlProductLink           `json:"productLinks"`
 	Topics        *relayConnection[gqlTopic] `json:"topics"`
-	Makers        []gqlUser     `json:"makers"`
-	User          gqlUser       `json:"user"`
+	Makers        []gqlUser                  `json:"makers"`
+	User          gqlUser                    `json:"user"`
 }
 
 func (p *gqlPost) toPost() Post {
@@ -204,39 +204,39 @@ func (p *gqlPost) toPost() Post {
 }
 
 type gqlUser struct {
-	ID             string  `json:"id"`
-	Username       string  `json:"username"`
-	Name           string  `json:"name"`
-	Headline       string  `json:"headline"`
-	ProfileImage   string  `json:"profileImage"`
-	CoverImage     string  `json:"coverImage"`
+	ID              string  `json:"id"`
+	Username        string  `json:"username"`
+	Name            string  `json:"name"`
+	Headline        string  `json:"headline"`
+	ProfileImage    string  `json:"profileImage"`
+	CoverImage      string  `json:"coverImage"`
 	TwitterUsername string  `json:"twitterUsername"`
-	WebsiteURL     string  `json:"websiteUrl"`
-	URL            string  `json:"url"`
-	FollowersCount int     `json:"followersCount"`
-	FollowingCount int     `json:"followingCount"`
-	IsMaker        bool    `json:"isMaker"`
-	IsFollowing    bool    `json:"isFollowing"`
-	IsViewer       bool    `json:"isViewer"`
-	CreatedAt      *string `json:"createdAt"`
+	WebsiteURL      string  `json:"websiteUrl"`
+	URL             string  `json:"url"`
+	FollowersCount  int     `json:"followersCount"`
+	FollowingCount  int     `json:"followingCount"`
+	IsMaker         bool    `json:"isMaker"`
+	IsFollowing     bool    `json:"isFollowing"`
+	IsViewer        bool    `json:"isViewer"`
+	CreatedAt       *string `json:"createdAt"`
 }
 
 func (u *gqlUser) toUser() User {
 	out := User{
-		ID:             u.ID,
-		Username:       u.Username,
-		Name:           u.Name,
-		Headline:       u.Headline,
-		ProfileImage:   u.ProfileImage,
-		CoverImage:     u.CoverImage,
+		ID:              u.ID,
+		Username:        u.Username,
+		Name:            u.Name,
+		Headline:        u.Headline,
+		ProfileImage:    u.ProfileImage,
+		CoverImage:      u.CoverImage,
 		TwitterUsername: u.TwitterUsername,
-		WebsiteURL:     u.WebsiteURL,
-		URL:            u.URL,
-		FollowersCount: u.FollowersCount,
-		FollowingCount: u.FollowingCount,
-		IsMaker:        u.IsMaker,
-		IsFollowing:    u.IsFollowing,
-		IsViewer:       u.IsViewer,
+		WebsiteURL:      u.WebsiteURL,
+		URL:             u.URL,
+		FollowersCount:  u.FollowersCount,
+		FollowingCount:  u.FollowingCount,
+		IsMaker:         u.IsMaker,
+		IsFollowing:     u.IsFollowing,
+		IsViewer:        u.IsViewer,
 	}
 	if u.CreatedAt != nil {
 		out.CreatedAt = parseTime(*u.CreatedAt)
@@ -245,13 +245,13 @@ func (u *gqlUser) toUser() User {
 }
 
 type gqlComment struct {
-	ID         string    `json:"id"`
-	Body       string    `json:"body"`
-	VotesCount int       `json:"votesCount"`
-	IsVoted    bool      `json:"isVoted"`
-	User       gqlUser   `json:"user"`
-	ParentID   *string   `json:"parentId"`
-	CreatedAt  string    `json:"createdAt"`
+	ID         string                       `json:"id"`
+	Body       string                       `json:"body"`
+	VotesCount int                          `json:"votesCount"`
+	IsVoted    bool                         `json:"isVoted"`
+	User       gqlUser                      `json:"user"`
+	ParentID   *string                      `json:"parentId"`
+	CreatedAt  string                       `json:"createdAt"`
 	Replies    *relayConnection[gqlComment] `json:"replies"`
 }
 
